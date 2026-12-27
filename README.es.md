@@ -6,7 +6,7 @@
 
 **Sigue cada lote desde que se programa su llegada hasta que queda congelado y empacado.**
 
-[El problema](#el-problema) · [Módulos](#módulos) · [Arquitectura](#arquitectura) · [Tecnologías](#tecnologías) · [Mi rol](#mi-rol)
+[El problema](#el-problema) · [Mi rol](#mi-rol) · [Retos y soluciones](#retos-y-soluciones) · [Módulos](#módulos) · [Arquitectura](#arquitectura) · [Tecnologías](#tecnologías)
 
 [English](README.md) · **Español**
 
@@ -21,6 +21,27 @@ En una planta procesadora de camarón, cada lote pasa por muchas manos: quien pr
 
 MARAPRO reúne esos registros en un solo sistema. Cada etapa parte de lo que registró la anterior, así que la historia de un lote se puede seguir de principio a fin.
 
+## Mi rol
+
+Fui el **desarrollador principal**: hice casi todo el desarrollo, junto con mi líder de proyecto, y participé en todo el ciclo del sistema, desde los requisitos hasta el soporte.
+
+- **Hice de principio a fin:** pesajes, descabezado, clasificación, congelación y empaque; órdenes de compra, de venta y de producción; pedidos de material, aprobaciones, reportes y la conexión con las balanzas digitales.
+- **Amplié desde la base inicial:** programación, transporte, recepción y control de calidad.
+- **Más allá del código:** definición de requisitos, puesta en producción y soporte del sistema en uso.
+
+Mi líder de proyecto aportó la base inicial y el módulo de inventario de bodega.
+
+## Retos y soluciones
+
+| Reto | Cómo se resolvió |
+|---|---|
+| **Pesos confiables** | Las aplicaciones leen el peso en vivo de las balanzas digitales y calculan el peso por clase y los rendimientos. |
+| **Etapas en orden** | Un lote solo avanza cuando la etapa anterior cumple sus condiciones, como un control de calidad aceptado. |
+| **Aprobaciones con historial** | Un registro rechazado se puede volver a enviar a aprobación, y el motivo del rechazo queda guardado. |
+| **Sin registros a medias** | Las operaciones que tocan varios registros a la vez, como recibir un lote, se guardan completas o no se guardan. |
+| **Sin doble digitación en el ERP** | Las órdenes de compra, de venta y de producción se crean en el ERP desde MARAPRO, sin volver a escribirlas. |
+| **Ventas en dos idiomas** | Las órdenes de venta se pueden revisar y exportar a PDF en español o en inglés. |
+
 ## Módulos
 
 | Área | Qué cubre |
@@ -28,7 +49,7 @@ MARAPRO reúne esos registros en un solo sistema. Cada etapa parte de lo que reg
 | **Abastecimiento** | Programación de la materia prima, transporte y órdenes de compra |
 | **Recepción y calidad** | Entrada de los lotes a la planta y control de calidad |
 | **Proceso** | Pesajes, descabezado y clasificación del producto |
-| **Congelación y empaque** | Congelación, empaque y etiquetas |
+| **Congelación y empaque** | Congelación con registro de temperaturas, empaque con escaneo de códigos, y etiquetas |
 | **Valor agregado** | Solicitudes de producto para las líneas de valor agregado |
 | **Bodega** | Inventario de insumos y producto terminado con códigos QR, y pedidos de material |
 | **Ventas y exportación** | Órdenes de venta y órdenes de producción |
@@ -51,15 +72,4 @@ MARAPRO reúne esos registros en un solo sistema. Cada etapa parte de lo que reg
 | **API** | C# · ASP.NET Core |
 | **Datos** | SQL Server · Entity Framework Core |
 | **Integraciones** | SAP Business One · balanzas digitales |
-| **Documentos y reportes** | Excel · PDF |
-
-## Mi rol
-
-Fui el **desarrollador principal**: hice casi todo el desarrollo, junto con mi líder de proyecto, y participé en todo el ciclo del sistema:
-
-- **Requisitos:** definición de lo que debía hacer el sistema.
-- **Desarrollo:** aplicación web, aplicación móvil, API, base de datos e integración con el ERP y las balanzas.
-- **Despliegue:** puesta en producción.
-- **Soporte:** atención del sistema ya en uso.
-
-Mi líder de proyecto aportó la base inicial y el módulo de inventario de bodega.
+| **Documentos y reportes** | Excel · PDF · gráficos hechos a medida |

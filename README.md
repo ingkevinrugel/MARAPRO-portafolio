@@ -6,7 +6,7 @@
 
 **Follows every batch from the moment its arrival is scheduled until it is frozen and packed.**
 
-[The problem](#the-problem) · [Modules](#modules) · [Architecture](#architecture) · [Technologies](#technologies) · [My role](#my-role)
+[The problem](#the-problem) · [My role](#my-role) · [Challenges and solutions](#challenges-and-solutions) · [Modules](#modules) · [Architecture](#architecture) · [Technologies](#technologies)
 
 **English** · [Español](README.es.md)
 
@@ -21,6 +21,27 @@ In a shrimp processing plant, every batch passes through many hands: the people 
 
 MARAPRO brings those records together in one system. Each stage builds on what the previous one recorded, so the history of a batch can be followed from start to finish.
 
+## My role
+
+I was the **main developer**: I did almost all of the development, working with my project leader, and took part in the whole life cycle of the system, from requirements to support.
+
+- **Built from start to finish:** weighing, deheading, grading, freezing and packing; purchase, sales and production orders; material requests, approvals, reports, and the connection to the digital scales.
+- **Extended from the initial base:** scheduling, transport, receiving and quality control.
+- **Beyond the code:** defining requirements, releasing to production and supporting the system in use.
+
+My project leader contributed the initial codebase and the warehouse inventory module.
+
+## Challenges and solutions
+
+| Challenge | How it was solved |
+|---|---|
+| **Reliable weights** | The apps read the weight live from the digital scales, and calculate the weight per class and the yields. |
+| **Stages in the right order** | A batch only moves forward when the previous stage meets its conditions, such as an accepted quality check. |
+| **Approvals with a history** | A rejected record can be sent for approval again, and the reason for the rejection is kept. |
+| **No half-saved records** | Operations that touch several records at once, such as receiving a batch, are saved completely or not at all. |
+| **No double entry in the ERP** | Purchase, sales and production orders are created in the ERP from MARAPRO, without typing them again. |
+| **Sales in two languages** | Sales orders can be reviewed and exported to PDF in Spanish or English. |
+
 ## Modules
 
 | Area | What it covers |
@@ -28,7 +49,7 @@ MARAPRO brings those records together in one system. Each stage builds on what t
 | **Supply** | Raw material scheduling, transport and purchase orders |
 | **Receiving and quality** | Arrival of batches at the plant and quality control |
 | **Processing** | Weighing, deheading and grading |
-| **Freezing and packing** | Freezing, packing and labels |
+| **Freezing and packing** | Freezing with temperature records, packing with code scanning, and labels |
 | **Value-added products** | Product requests for the value-added lines |
 | **Warehouse** | Inventory of supplies and finished goods with QR codes, and material requests |
 | **Sales and export** | Sales orders and production orders |
@@ -51,15 +72,4 @@ MARAPRO brings those records together in one system. Each stage builds on what t
 | **API** | C# · ASP.NET Core |
 | **Data** | SQL Server · Entity Framework Core |
 | **Integrations** | SAP Business One · digital scales |
-| **Documents and reports** | Excel · PDF |
-
-## My role
-
-I was the **main developer**: I did almost all of the development, working with my project leader, and took part in the whole life cycle of the system:
-
-- **Requirements:** defining what the system had to do.
-- **Development:** web app, mobile app, API, database, and integration with the ERP and the scales.
-- **Deployment:** releasing the system to production.
-- **Support:** assisting with the system once it was in use.
-
-My project leader contributed the initial codebase and the warehouse inventory module.
+| **Documents and reports** | Excel · PDF · custom-built charts |
