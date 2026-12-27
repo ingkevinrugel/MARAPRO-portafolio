@@ -2,69 +2,64 @@
 
 # MARAPRO
 
-### Sistema de gestión para plantas procesadoras de camarón
+### Management system for shrimp processing plants
 
-**Sigue cada lote desde que se programa su llegada hasta que queda congelado y empacado.**
+**Follows every batch from the moment its arrival is scheduled until it is frozen and packed.**
 
-[El problema](#el-problema) · [Módulos](#módulos) · [Arquitectura](#arquitectura) · [Tecnologías](#tecnologías) · [Mi rol](#mi-rol)
+[The problem](#the-problem) · [Modules](#modules) · [Architecture](#architecture) · [Technologies](#technologies) · [My role](#my-role)
+
+**English** · [Español](README.es.md)
 
 </div>
 
 > [!IMPORTANT]
-> **Página de presentación.** MARAPRO pertenece a **Maramar S.A.** Es un proyecto de mi trabajo y tengo permiso para mencionarlo. El código es privado: aquí no hay código, capturas ni datos del sistema.
+> **Presentation page.** MARAPRO belongs to **Maramar S.A.** It is a project from my job, and I have permission to mention it. The code is private: this page contains no code, screenshots or system data.
 
-## El problema
+## The problem
 
-En una planta procesadora de camarón, cada lote pasa por muchas manos: quien programa la materia prima, quien la recibe, quien revisa la calidad, quien la pesa y la clasifica, y quien la congela y la empaca. Si cada área lleva su registro por separado, cuesta saber en qué etapa está un lote, qué pasó antes y si los pesos cuadran.
+In a shrimp processing plant, every batch passes through many hands: the people who schedule the raw material, receive it, check its quality, weigh and grade it, and freeze and pack it. When each area keeps its own records, it is hard to know what stage a batch is in, what happened to it before, and whether the weights add up.
 
-MARAPRO reúne esos registros en un solo sistema. Cada etapa parte de lo que registró la anterior, así que la historia de un lote se puede seguir de principio a fin.
+MARAPRO brings those records together in one system. Each stage builds on what the previous one recorded, so the history of a batch can be followed from start to finish.
 
-## Módulos
+## Modules
 
-| Área | Qué cubre |
+| Area | What it covers |
 |---|---|
-| **Abastecimiento** | Programación de la materia prima, transporte y órdenes de compra |
-| **Recepción y calidad** | Entrada de los lotes a la planta y control de calidad |
-| **Proceso** | Pesajes, descabezado y clasificación del producto |
-| **Congelación y empaque** | Congelación, empaque y etiquetas |
-| **Valor agregado** | Solicitudes de producto para las líneas de valor agregado |
-| **Bodega** | Inventario de insumos y producto terminado con códigos QR, y pedidos de material |
-| **Ventas y exportación** | Órdenes de venta y órdenes de producción |
-| **Gestión** | Panel general, aprobaciones, reportes y notificaciones |
+| **Supply** | Raw material scheduling, transport and purchase orders |
+| **Receiving and quality** | Arrival of batches at the plant and quality control |
+| **Processing** | Weighing, deheading and grading |
+| **Freezing and packing** | Freezing, packing and labels |
+| **Value-added products** | Product requests for the value-added lines |
+| **Warehouse** | Inventory of supplies and finished goods with QR codes, and material requests |
+| **Sales and export** | Sales orders and production orders |
+| **Management** | Dashboard, approvals, reports and notifications |
 
-## Arquitectura
+## Architecture
 
-```mermaid
-flowchart LR
-    A["Administración<br/>y jefes de planta"] --> W["Aplicación web"]
-    P["Personal de planta"] --> M["Aplicación móvil<br/>Android"]
-    W --> API["API<br/>reglas de negocio"]
-    M --> API
-    API --> DB[("Base de datos")]
-    API --> ERP["ERP de la empresa"]
-    API --> B["Balanzas digitales"]
-```
+![Diagram: administration and plant managers use the web app, and plant staff use the Android mobile app. Both connect to the API, which connects to the database, the company ERP and the digital scales.](docs/img/architecture.png)
 
-- **La aplicación web** sirve para gestionar, aprobar y consultar reportes.
-- **La aplicación móvil** registra el trabajo en el lugar de la planta donde ocurre.
-- **La API** atiende a las dos, concentra las reglas de negocio y se comunica con el ERP y las balanzas. Está organizada por capas, según Clean Architecture.
+- **The web app** is used for management, approvals and reports.
+- **The mobile app** records the work where it happens on the plant floor.
+- **The API** serves both apps, holds the business rules, and communicates with the ERP and the scales. It is organized in layers, following Clean Architecture.
 
-## Tecnologías
+## Technologies
 
-| Parte | Tecnologías |
+| Part | Technologies |
 |---|---|
-| **Aplicación web** | React · Vite · Tailwind CSS |
-| **Aplicación móvil** | React · Capacitor · Android |
+| **Web app** | React · Vite · Tailwind CSS |
+| **Mobile app** | React · Capacitor · Android |
 | **API** | C# · ASP.NET Core |
-| **Datos** | SQL Server · Entity Framework Core |
-| **Integraciones** | SAP Business One · balanzas digitales |
-| **Documentos y reportes** | Excel · PDF |
+| **Data** | SQL Server · Entity Framework Core |
+| **Integrations** | SAP Business One · digital scales |
+| **Documents and reports** | Excel · PDF |
 
-## Mi rol
+## My role
 
-Trabajé como **desarrollador principal**, junto con mi líder de proyecto, y participé en todo el ciclo del sistema:
+I was the **main developer**: I did almost all of the development, working with my project leader, and took part in the whole life cycle of the system:
 
-- **Requisitos:** definición de lo que debía hacer el sistema.
-- **Desarrollo:** aplicación web, aplicación móvil, API, base de datos e integración con el ERP y las balanzas.
-- **Despliegue:** puesta en producción.
-- **Soporte:** atención del sistema ya en uso.
+- **Requirements:** defining what the system had to do.
+- **Development:** web app, mobile app, API, database, and integration with the ERP and the scales.
+- **Deployment:** releasing the system to production.
+- **Support:** assisting with the system once it was in use.
+
+My project leader contributed the initial codebase and the warehouse inventory module.
